@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розклад Богослужінь - Воскресіння Христового</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --bg-light: #f4f7f6;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: var(--dark-gold);
+            font-size: 32px;
+            text-transform: uppercase;
+        }
+
+        /* Стиль таблиці розкладу */
+        .schedule-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .schedule-table th {
+            background-color: var(--primary-gold);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 18px;
+        }
+
+        .schedule-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .day-column {
+            font-weight: 700;
+            color: var(--dark-gold);
+            width: 150px;
+        }
+
+        .time-column {
+            font-weight: 600;
+            width: 100px;
+        }
+
+        .event-column {
+            color: #555;
+        }
+
+        .highlight {
+            background-color: #fff9e6;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: var(--dark-gold);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        /* Адаптація для телефонів */
+        @media (max-width: 600px) {
+            .schedule-table td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .day-column {
+                background: #fdfdfd;
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <i class="fas fa-calendar-alt" style="font-size: 40px; color: var(--primary-gold);"></i>
+        <h1>Розклад Богослужінь</h1>
+        <p>Парафія Воскресіння Христового, с. Липівка</p>
+    </div>
+
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th colspan="3">Поточний тиждень</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="day-column">Понеділок</td>
+                <td class="time-column">08:00</td>
+                <td class="event-column">Служба Божа за всяке прошення</td>
+            </tr>
+            <tr>
+                <td class="day-column">Вівторок</td>
+                <td class="time-column">08:00</td>
+                <td class="event-column">Служба Божа за померлих</td>
+            </tr>
+            <tr>
+                <td class="day-column">Субота</td>
+                <td class="time-column">09:00</td>
+                <td class="event-column">Божественна Літургія. Панахида.</td>
+            </tr>
+            <tr class="highlight">
+                <td class="day-column">Неділя</td>
+                <td class="time-column">09:00</td>
+                <td class="event-column">Утреня</td>
+            </tr>
+            <tr class="highlight">
+                <td class="day-column">Неділя</td>
+                <td class="time-column">11:00</td>
+                <td class="event-column">Свята Літургія (за парафіян)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Назад на головну</a>
+</div>
+
+</body>
+</html>

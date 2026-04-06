@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парафія Воскресіння Христового</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --facebook-blue: #1877F2;
+            --text-dark: #1a252f;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: #fcfcfc;
+        }
+
+        /* Навігація */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--white);
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            color: #777;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu a, .dropbtn {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 5px 0;
+        }
+
+        .menu a:hover, .dropdown:hover .dropbtn {
+            color: var(--primary-gold);
+        }
+
+        /* Випадаюче меню Спільноти */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+            border-top: 3px solid var(--primary-gold);
+        }
+
+        .dropdown-content a {
+            color: var(--text-dark);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            margin: 0;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .dropdown-content a:hover {
+            background-color: #fff9e6;
+            color: var(--dark-gold);
+            padding-left: 25px; /* Ефект зміщення при наведенні */
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        /* Права частина */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .social-link {
+            font-size: 22px;
+            color: var(--facebook-blue);
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            transform: scale(1.15);
+        }
+
+        .buttons button {
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+        }
+
+        .donate { background-color: var(--primary-gold); color: white; }
+        .pray { background-color: transparent; border: 2px solid var(--primary-gold); color: var(--primary-gold); }
+
+        .donate:hover { background-color: var(--dark-gold); }
+
+        /* Банер */
+        .hero {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), 
+                        url('https://images.unsplash.com/photo-1548625361-195feee74088?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 50px; margin-bottom: 10px; }
+        .hero p { font-size: 22px; opacity: 0.9; font-weight: 300; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 900px) {
+            .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .menu { flex-wrap: wrap; justify-content: center; }
+            .nav-right { display: none; } /* Сховуємо соцмережі/кнопки на малих екранах, щоб не захаращувати */
+            .hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="#" class="logo">
+        <i class="fas fa-church" style="font-size: 28px;"></i>
+        <div>
+            ВОСКРЕСІННЯ ХРИСТОВОГО
+            <span>Парафія УГКЦ с. Липівка</span>
+        </div>
+    </a>
+
+    <div class="menu">
+        <a href="#">Головна</a>
+        <a href="news.html">Новини</a>
+        
+        <div class="dropdown">
+            <span class="dropbtn">Спільноти <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 5px;"></i></span>
+            <div class="dropdown-content">
+                <a href="umh.html"><i class="fas fa-users" style="margin-right: 8px;"></i> УМХ</a>
+                <a href="mothers.html"><i class="fas fa-hands-praying" style="margin-right: 8px;"></i> Матері в молитві</a>
+                <a href="vitar.html"><i class="fas fa-child" style="margin-right: 8px;"></i> Вівтарна дружина</a>
+            </div>
+        </div>
+
+        <a href="schedule.html">Розклад</a>
+        <a href="contacts.html">Контакти</a>
+    </div>
+
+    <div class="nav-right">
+        <a href="https://www.facebook.com/groups/parafialypivka" target="_blank" class="social-link" title="Наша Facebook група">
+            <i class="fab fa-facebook"></i>
+        </a>
+
+        <div class="buttons">
+            <button class="pray">На молитву</button>
+            <button class="donate">Підтримати</button>
+        </div>
+    </div>
+</div>
+
+<div class="hero">
+    <div>
+        <h1>Христос Воскрес!</h1>
+        <p>Вітаємо на офіційній сторінці нашої парафії</p>
+    </div>
+</div>
+<footer style="background-color: #1a252f; color: white; padding: 60px 50px 20px; margin-top: 50px;">
+    <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+        
+        <div>
+            <h3 style="color: var(--primary-gold); margin-bottom: 20px;">Парафія Воскресіння</h3>
+            <p style="font-size: 14px; line-height: 1.6; opacity: 0.8;">
+                Духовний осередок нашої громади у с. Липівка. Місце молитви, єднання та християнської любові.
+            </p>
+        </div>
+
+        <div>
+            <h3 style="color: var(--primary-gold); margin-bottom: 20px;">Швидкий доступ</h3>
+            <ul style="list-style: none; padding: 0; font-size: 14px; line-height: 2;">
+                <li><a href="news.html" style="color: white; text-decoration: none; opacity: 0.8;">Новини</a></li>
+                <li><a href="schedule.html" style="color: white; text-decoration: none; opacity: 0.8;">Розклад Богослужінь</a></li>
+                <li><a href="contacts.html" style="color: white; text-decoration: none; opacity: 0.8;">Контакти</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 style="color: var(--primary-gold); margin-bottom: 20px;">Ми у соцмережах</h3>
+            <a href="https://www.facebook.com/groups/parafialypivka" target="_blank" style="color: white; font-size: 24px; text-decoration: none;">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <p style="font-size: 12px; margin-top: 15px; opacity: 0.6;">Приєднуйтесь до нашої спільноти у Facebook</p>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; opacity: 0.5;">
+        &copy; 2026 Парафія Воскресіння Христового. Всі права захищені.
+    </div>
+</footer>
+<button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+    style="position: fixed; bottom: 30px; right: 30px; background: var(--primary-gold); color: white; border: none; 
+    width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 2000;">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    // Логіка появи кнопки при скролі
+    window.onscroll = function() {
+        let btn = document.getElementById("scrollTopBtn");
+        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    };
+</script>
+</body>
+</html>
